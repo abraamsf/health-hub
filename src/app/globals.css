@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #f4f5f7;
+  --bg-card: #ffffff;
+  --text-primary: #1c1c1e;
+  --text-secondary: #6b7280;
+  --pastel-blue: #d6eeff;
+  --pastel-mint: #c8f0d8;
+  --pastel-yellow: #fff3c4;
+  --pastel-pink: #ffe4ec;
+  --pastel-lavender: #ebe8ff;
+  --accent-blue: #5b9fd4;
+  --accent-mint: #4db88a;
+  --accent-yellow: #e8b84a;
+  --accent-protein: #7eb8e8;
+  --accent-fats: #f0c96e;
+  --accent-carbs: #8ed4a8;
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --radius-squircle: 24px;
+  --radius-pill: 9999px;
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  background: #000000;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% -8%, rgba(201, 96, 122, 0.13) 0%, transparent 100%),
+    radial-gradient(ellipse 55% 40% at 50% 115%, rgba(10, 132, 255, 0.07) 0%, transparent 100%),
+    #000000;
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+}
+
+/* Bento card base */
+.bento-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-squircle);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Circular progress animation */
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: 283;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15%       { transform: scale(1.28); }
+  30%       { transform: scale(1); }
+  45%       { transform: scale(1.12); }
+  60%       { transform: scale(1); }
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.auth-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #8e8e93;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.auth-input-dark {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #3a3a3c;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: #1c1c1e;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-input-dark::placeholder {
+  color: #636366;
+}
+
+.auth-input-dark:focus {
+  border-color: #c9607a;
+  box-shadow: 0 0 0 3px rgba(201, 96, 122, 0.25);
+}

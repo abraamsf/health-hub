@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Aturan untuk sub-koleksi heartrate_logs milik masing-masing user
+    match /users/{userId}/heartrate_logs/{document=**} {
+      // Mengizinkan baca (read) dan tulis (write) HANYA JIKA:
+      // 1. User sudah login (request.auth != null)
+      // 2. ID user yang sedang login (request.auth.uid) SAMA DENGAN userId di URL path
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+  }
+}
